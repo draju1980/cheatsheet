@@ -1,6 +1,6 @@
 # Network
 
-[Back to Linux](README.md)
+[Back to Linux](README.md) · Deeper topics: [Networking](../networking/README.md)
 
 ## Addresses, ports and paths
 
