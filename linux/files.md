@@ -57,6 +57,8 @@ Use absolute paths in scripts, cron jobs and systemd units.
 
 ## Search text with grep
 
+More examples: [grep](../shell/grep.md).
+
 | Command | Use |
 | --- | --- |
 | `grep -i timeout app.log` | Ignore case |

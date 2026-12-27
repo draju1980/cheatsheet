@@ -8,7 +8,7 @@ Commands for day-to-day work and production incidents, grouped by topic.
 | --- | --- |
 | [Linux](linux/README.md) | CPU, memory, disk, network, SSH, permissions, packages, services |
 | [Git](git/README.md) | Setup, branches, remotes, history, undo and recovery, releases, workflow, security |
-| [Shell scripting](shell/README.md) | Bash basics, text processing, safe scripts, automation, ready-to-use scripts |
+| [Shell scripting](shell/README.md) | Bash basics, grep, sed, awk, safe scripts, automation, ready-to-use scripts |
 | [Networking](networking/README.md) | DNS, HTTP, TLS, load balancing, AWS, Docker, Kubernetes, troubleshooting |
 
 ## Conventions

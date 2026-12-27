@@ -36,38 +36,14 @@ cd "$dir" || exit 1
 
 `a && b || c` is not if/else: `c` also runs when `b` fails.
 
-## grep in scripts
+## grep, sed or awk
 
-```bash
-if grep -q "FATAL" app.log; then echo "found"; fi    # exit code only
-grep -c "ERROR" app.log                              # count lines
-grep -Ei "error|fatal" app.log | head -n 3           # either word, ignore case
-```
-
-Exit codes: 0 = match, 1 = no match, 2 = error. With `set -e`, no match stops the script; add `|| true` if that is fine. More options: [grep basics](../linux/files.md#search-text-with-grep).
-
-## sed
-
-| Command | Use |
-| --- | --- |
-| `sed 's/old/new/g' FILE` | Replace, print the result, change nothing |
-| `sed -i.bak 's/old/new/g' FILE` | Edit the file, keep a `.bak` copy |
-| `sed 's#/old/path#/new/path#g' FILE` | Another separator when the text has slashes |
-| `sed '/^#/d' FILE` | Drop comment lines |
-| `sed -n '10,20p' FILE` | Print lines 10 to 20 |
-
-Test without `-i` first. On macOS, `-i` needs a suffix: `sed -i '' 's/old/new/' FILE`. For YAML and JSON, use `yq` and `jq`.
-
-## awk
-
-`$1` is the first column, `$NF` the last. Use single quotes around the program.
-
-```bash
-awk '{print $1}' access.log                                      # one column
-awk -F: '{print $1}' /etc/passwd                                 # another separator
-awk '$9 == 500 {sum += $10} END {print sum + 0}' access.log      # total bytes of 500s
-awk '$9 ~ /^5/ {n++} END {print n + 0}' access.log               # count 5xx
-```
+| You want to | Use | Example |
+| --- | --- | --- |
+| Find lines | [grep](grep.md) | `grep -i error app.log` |
+| Change text | [sed](sed.md) | `sed 's/old/new/g' FILE` |
+| Work with columns or totals | [awk](awk.md) | `awk '{ print $1 }' access.log` |
+| Read or change JSON | [jq](#jq) | `jq -r '.version' package.json` |
 
 ## jq
 

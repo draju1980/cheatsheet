@@ -8,7 +8,10 @@ For Bash. Examples assume Bash 4 or newer on Linux; macOS ships Bash 3.2 and BSD
 | --- | --- |
 | [basics.md](basics.md) | Running scripts, shebang, variables, quoting, arguments, exit codes |
 | [control-flow.md](control-flow.md) | Tests, if, loops, case, functions, maths, arrays |
-| [text-processing.md](text-processing.md) | Redirection, pipes, grep, sed, awk, jq, log analysis |
+| [text-processing.md](text-processing.md) | Redirection, pipes, jq, log analysis, heredocs |
+| [grep.md](grep.md) | Find lines: options, patterns, examples with output |
+| [sed.md](sed.md) | Change text: replace, delete, print, edit files, Linux and macOS differences |
+| [awk.md](awk.md) | Work with columns: filter, add up, group, format, compare files |
 | [safety.md](safety.md) | Strict mode, cleanup, debugging, locking, secrets, repeatable scripts |
 | [automation.md](automation.md) | Cron, many servers, parallel jobs, xargs, CI failures |
 | [scripts.md](scripts.md) | Ready-to-use scripts: template, disk alert, backup, health check, deploy with rollback |
