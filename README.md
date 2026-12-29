@@ -10,6 +10,10 @@ Commands for day-to-day work and production incidents, grouped by topic.
 | [Git](git/README.md) | Setup, branches, remotes, history, undo and recovery, releases, workflow, security |
 | [Shell scripting](shell/README.md) | Bash basics, grep, sed, awk, safe scripts, automation, ready-to-use scripts |
 | [Networking](networking/README.md) | DNS, HTTP, TLS, load balancing, AWS, Docker, Kubernetes, troubleshooting |
+| [Build tools](build-tools/README.md) | Maven, Gradle, npm, Python, .NET, dependency conflicts, lock files |
+| [Docker](docker/README.md) | Dockerfiles, containers, Compose, security, troubleshooting |
+| [CI/CD](cicd/README.md) | GitHub Actions, Jenkins, deployments and rollback, Nexus, failing pipelines |
+| [DevSecOps](devsecops/README.md) | Secrets, SonarQube, Semgrep, Trivy, Checkov, ZAP, SBOM, Cosign, Kyverno, CVE handling |
 
 ## Conventions
 

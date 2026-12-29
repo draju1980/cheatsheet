@@ -31,6 +31,8 @@ Keep pull requests small. A green pipeline does not replace reading the change.
 
 ## From push to deploy
 
+A complete pipeline with security checks is in [cicd/github-actions.md](../cicd/github-actions.md#complete-secure-pipeline).
+
 | Event | Typical pipeline |
 | --- | --- |
 | Pull request | Build, test, scan |

@@ -2,6 +2,8 @@
 
 [Back to Git](README.md)
 
+Where secrets belong and how to rotate a leaked key: [devsecops/secrets.md](../devsecops/secrets.md).
+
 ## Runbook: secret committed and pushed
 
 The order matters. Treat the secret as compromised, even in a private repo.

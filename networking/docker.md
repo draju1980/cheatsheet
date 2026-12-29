@@ -2,6 +2,8 @@
 
 [Back to Networking](README.md)
 
+Images, containers and Compose are in [docker/](../docker/README.md).
+
 ## Drivers
 
 | Driver | Use |
