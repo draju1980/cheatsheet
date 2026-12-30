@@ -4,6 +4,8 @@
 
 Git says what should run. Argo CD lives in the cluster, compares, and fixes the difference. CI never needs access to the cluster.
 
+Install it, log in, add repositories and clusters: [argocd-setup.md](argocd-setup.md).
+
 ## Application
 
 ```yaml

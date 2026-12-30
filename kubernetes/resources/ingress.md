@@ -4,7 +4,7 @@
 
 One entry point for many HTTP services: rules by host and path, with TLS.
 
-> The community **ingress-nginx** controller was retired in March 2026 and gets no security fixes. Move to the Gateway API or another maintained controller. The Ingress resource itself still works.
+> The community **ingress-nginx** controller was retired in March 2026 and gets no security fixes. Move to the Gateway API or another maintained controller. The Ingress resource itself still works. How to run it until then, and how to move: [ingress-controller.md](../ingress-controller.md).
 
 ## Ingress or Gateway API
 

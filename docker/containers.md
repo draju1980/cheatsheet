@@ -1,4 +1,4 @@
-# Containers and images
+# Containers
 
 [Back to Docker](README.md)
 
@@ -70,112 +70,12 @@ docker inspect -f '{{json .State.Health}}' NAME
 
 Docker only **reports** an unhealthy container. It does not restart it. Kubernetes and Swarm do.
 
-## Memory and CPU limits
+## More
 
-| Limit | When it is reached |
+| About | File |
 |---|---|
-| `--memory 512m` | The kernel kills the process. Exit code 137 |
-| `--cpus 1.5` | The process is slowed down, not killed |
-| `--pids-limit 200` | New processes fail. Stops fork bombs |
-
-```bash
-docker update --memory 1g --memory-swap 1g NAME     # change a running container
-```
-
-## Storage
-
-| Type | Flag | Use for |
-|---|---|---|
-| Volume | `-v data:/path` | Databases and anything you must keep |
-| Bind mount | `-v /host/path:/path` | Source code in development, config files |
-| tmpfs | `--tmpfs /tmp` | Temporary files, in memory only |
-
-```bash
-docker volume ls
-docker volume inspect data
-docker volume ls -f dangling=true        # not used by any container
-```
-
-Back up and restore a volume. Stop the app first, so the files are consistent:
-
-```bash
-docker run --rm -v data:/data:ro -v "$PWD:/backup" alpine:3 tar czf /backup/data.tgz -C /data .
-docker run --rm -v data:/data    -v "$PWD:/backup" alpine:3 tar xzf /backup/data.tgz -C /data
-```
-
-`Permission denied` on a volume means the owner ID on the files differs from the container user:
-
-```bash
-docker run --rm -v data:/data alpine:3 chown -R 10001:10001 /data
-```
-
-## Images
-
-| Command | Use |
-|---|---|
-| `docker images` | List images |
-| `docker pull IMAGE` | Download |
-| `docker tag app:1.4.2 REGISTRY/app:1.4.2` | Add a name |
-| `docker push REGISTRY/app:1.4.2` | Upload |
-| `docker history IMAGE` | Size of each layer |
-| `docker image inspect IMAGE` | Settings, layers, platform |
-| `docker save app:1.4.2 \| gzip > app.tgz` | Export for a machine without a network |
-| `docker load -i app.tgz` | Import |
-
-## Tags and digests
-
-| | Tag `app:1.4.2` | Digest `app@sha256:...` |
-|---|---|---|
-| Can point to another image later | yes | never |
-| Use for | People, finding a release | Deploying, signing, proving what ran |
-
-```bash
-docker inspect -f '{{index .RepoDigests 0}}' REGISTRY/app:1.4.2            # after a push or pull
-docker buildx imagetools inspect REGISTRY/app:1.4.2 --format '{{.Manifest.Digest}}'
-```
-
-Tag every build with the commit SHA. Add a version tag for releases. Turn on immutable tags in the registry.
-
-## Registry login
-
-```bash
-printf '%s' "$REGISTRY_TOKEN" | docker login REGISTRY -u USER --password-stdin
-aws ecr get-login-password --region REGION \
-  | docker login --username AWS --password-stdin ACCOUNT.dkr.ecr.REGION.amazonaws.com
-docker logout REGISTRY
-```
-
-Without a credential helper, `~/.docker/config.json` holds the password in base64, which is not encryption. ECR logins last 12 hours.
-
-## Clean up
-
-| Command | Deletes |
-|---|---|
-| `docker system df -v` | Nothing. Shows what uses space |
-| `docker container prune` | Stopped containers. **Destructive** |
-| `docker image prune` | Images with no name |
-| `docker image prune -a --filter "until=168h"` | All unused images older than 7 days |
-| `docker builder prune --max-used-space 10GB` | Build cache above 10 GB |
-| `docker system prune` | Stopped containers, unused networks, unnamed images, build cache. **Destructive** |
-| `docker volume prune -a` | Every unused volume, **with its data**. **Destructive** |
-
-A database volume counts as unused while its container is removed. List the volumes before you prune them.
-
-## Limit log size
-
-Docker keeps logs without a limit by default. They can fill the disk. In `/etc/docker/daemon.json`:
-
-```json
-{
-  "log-driver": "json-file",
-  "log-opts": { "max-size": "10m", "max-file": "3" },
-  "live-restore": true
-}
-```
-
-```bash
-sudo dockerd --validate --config-file /etc/docker/daemon.json
-sudo systemctl restart docker     # stops containers, unless live-restore was already on
-```
-
-Existing containers keep their old log settings. Create them again.
+| Memory, CPU and other limits | [resources.md](resources.md) |
+| Volumes, bind mounts, disk space | [storage.md](storage.md) |
+| Images, tags, registries, clean-up | [images.md](images.md) |
+| Engine settings, log size | [daemon.md](daemon.md) |
+| Networks and ports | [networking.md](networking.md) |

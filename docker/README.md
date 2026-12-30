@@ -7,11 +7,17 @@
 | File | Covers |
 |---|---|
 | [dockerfile.md](dockerfile.md) | Instructions, layer cache, multi-stage builds, small images, build secrets, multi-arch |
-| [containers.md](containers.md) | Run, inspect, logs, limits, volumes, tags and digests, registries, clean-up |
+| [containers.md](containers.md) | Run, inspect, logs, stop, restart policies |
+| [images.md](images.md) | Tags and digests, registries, login, clean-up |
+| [storage.md](storage.md) | Volumes, bind mounts, backup, where data is on the disk, moving it |
+| [networking.md](networking.md) | Networks, names, ports, firewall, address ranges, MTU, runbooks |
+| [resources.md](resources.md) | Memory, CPU, processes, disk speed, shared memory |
+| [gpu.md](gpu.md) | NVIDIA cards: setup, sharing, Swarm, problems |
+| [daemon.md](daemon.md) | `daemon.json`, logs, upgrade, firewall, remote access |
 | [compose.md](compose.md) | Several containers on one machine, start order, health checks |
+| [swarm/](swarm/README.md) | Several servers: setup, services, stacks, networks, secrets, storage, security, runbooks |
 | [security.md](security.md) | Hardened images, safe run flags, the Docker socket, checks |
 | [troubleshooting.md](troubleshooting.md) | Runbooks: container exits, cannot connect, disk full, slow build |
-| [../networking/docker.md](../networking/docker.md) | Bridge networks, ports, DNS between containers |
 
 ## Problem to first command
 
@@ -21,6 +27,8 @@
 | Killed, code 137 | `docker inspect -f '{{.State.OOMKilled}}' NAME` | [Runbook](troubleshooting.md#runbook-high-cpu-or-memory) |
 | Cannot reach the app | `docker port NAME` | [Runbook](troubleshooting.md#runbook-cannot-connect) |
 | Disk full on the host | `docker system df` | [Runbook](troubleshooting.md#runbook-disk-full) |
+| Data is gone | `docker volume ls` | [Three ways to keep data](storage.md#three-ways-to-keep-data) |
+| Swarm service shows `2/3` | `docker service ps NAME --no-trunc` | [Swarm runbooks](swarm/troubleshooting.md) |
 | Image is huge | `docker history IMAGE` | [Runbook](troubleshooting.md#runbook-huge-image-or-slow-build) |
 | Works on my machine only | `docker inspect -f '{{.Architecture}}' IMAGE` | [Runbook](troubleshooting.md#runbook-works-locally-fails-in-production) |
 

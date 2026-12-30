@@ -12,6 +12,8 @@ You describe what you want in YAML. Controllers compare it with what exists, all
 | [kubectl.md](kubectl.md) | Everyday commands, contexts, output, safe habits |
 | [security.md](security.md) | Hardened pods, isolation, etcd encryption, audit, checklist |
 | [helm.md](helm.md) | Helm and Kustomize |
+| [ingress-controller.md](ingress-controller.md) | NGINX Ingress Controller: install, TLS, sticky sessions, problems, moving to the Gateway API |
+| [argocd-setup.md](argocd-setup.md) | Install Argo CD, log in, add repositories and clusters |
 | [argocd.md](argocd.md) | GitOps: sync, self-heal, app of apps, access |
 | [maintenance.md](maintenance.md) | Upgrades, drains, etcd backup |
 | [troubleshooting.md](troubleshooting.md) | Runbooks for each error state |

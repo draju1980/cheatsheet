@@ -56,7 +56,7 @@ Step 3 uses a second container, because most images have neither `ss` nor `netst
 | Container must reach the host | `host.docker.internal`. On Linux add `--add-host host.docker.internal:host-gateway` |
 | Works on the host, not from outside | Host firewall, cloud security group, or bound to `127.0.0.1` |
 
-More in [networking/docker.md](../networking/docker.md).
+More in [networking.md](networking.md).
 
 ## Runbook: high CPU or memory
 
@@ -80,7 +80,7 @@ sudo dmesg -T | grep -i 'killed process'
 
 ```bash
 docker system df                                          # 1. images, containers, volumes, or cache?
-sudo du -xsh /var/lib/docker/* | sort -h | tail           # 2. which folder
+sudo du -xsh /var/lib/docker/* /var/lib/containerd | sort -h | tail   # 2. which folder. Images of new installations are in containerd
 sudo sh -c 'du -h /var/lib/docker/containers/*/*-json.log | sort -h | tail -5'   # 3. big logs
 docker ps -as --format '{{.Names}} {{.Size}}'             # 4. containers that write a lot
 ```
@@ -89,11 +89,11 @@ docker ps -as --format '{{.Names}} {{.Size}}'             # 4. containers that w
 |---|---|
 | Old images | `docker image prune -a --filter "until=168h"` |
 | Build cache | `docker builder prune --max-used-space 10GB` |
-| A huge log | `sudo truncate -s 0 FILE` now, then [limit the log size](containers.md#limit-log-size) |
+| A huge log | `sudo truncate -s 0 FILE` now, then [limit the log size](daemon.md#logs) |
 | The app writes into the container | Use a volume or stdout |
 | Volumes | Check each one by hand. Do not prune while you are in a hurry |
 
-Never delete files under `/var/lib/docker` by hand, apart from emptying a log.
+Never delete files under `/var/lib/docker` or `/var/lib/containerd` by hand, apart from emptying a log. More room: [move Docker to another disk](storage.md#move-docker-to-another-disk).
 
 ## Runbook: huge image or slow build
 
