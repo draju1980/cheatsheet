@@ -2,6 +2,8 @@
 
 [Back to Networking](README.md)
 
+Everything else on AWS is in [aws/](../aws/README.md).
+
 ## Parts of a VPC
 
 | Part | Job |

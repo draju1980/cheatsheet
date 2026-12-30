@@ -6,21 +6,62 @@ Security checks run inside the pipeline, early and automatically. The aim is to 
 
 ## Files
 
-One file per component:
+One file per component.
+
+### Secrets
 
 | File | Tool | Finds or does |
 |---|---|---|
 | [secrets.md](secrets.md) | Gitleaks, Vault, OIDC | Leaked passwords and keys, and how to hand secrets to a pipeline |
+| [vault.md](vault.md) | HashiCorp Vault, OpenBao | Stores secrets, and makes temporary ones |
+| [sops.md](sops.md) | SOPS, Sealed Secrets | Encrypted secrets in Git |
+
+### Code and dependencies
+
+| File | Tool | Finds or does |
+|---|---|---|
 | [sonarqube.md](sonarqube.md) | SonarQube | Bugs, code security, coverage, quality gate |
 | [semgrep.md](semgrep.md) | Semgrep | Insecure code patterns, your own rules |
+| [codeql.md](codeql.md) | CodeQL | Unsafe data flow through many files |
+| [dependencies.md](dependencies.md) | Renovate, Dependabot, OSV-Scanner | Updates, and protection from new bad packages |
+
+### Images and supply chain
+
+| File | Tool | Finds or does |
+|---|---|---|
 | [trivy.md](trivy.md) | Trivy | Known vulnerabilities in packages and images |
-| [checkov.md](checkov.md) | Checkov | Insecure Terraform, Kubernetes, Dockerfiles, workflows |
-| [zap.md](zap.md) | ZAP | Problems in the running application |
 | [sbom.md](sbom.md) | Syft, Grype | The list of everything inside a build |
 | [cosign.md](cosign.md) | Cosign | Signatures: this image came from our pipeline |
-| [kyverno.md](kyverno.md) | Kyverno, Pod Security | What the cluster refuses to run |
 | [supply-chain.md](supply-chain.md) | GitHub Actions, runners | Protecting the pipeline itself |
+| [workflow-scanners.md](workflow-scanners.md) | actionlint, zizmor | Unsafe workflow files |
+
+### Infrastructure, cloud and cluster
+
+| File | Tool | Finds or does |
+|---|---|---|
+| [checkov.md](checkov.md) | Checkov | Insecure Terraform, Kubernetes, Dockerfiles, workflows |
+| [opa.md](opa.md) | OPA, Conftest, Gatekeeper | Your own rules as code |
+| [prowler.md](prowler.md) | Prowler | Wrong settings in the real cloud account |
+| [cluster-scanners.md](cluster-scanners.md) | kube-bench, Kubescape, KubeLinter | Wrong settings in Kubernetes |
+| [kyverno.md](kyverno.md) | Kyverno, Pod Security | What the cluster refuses to run |
+| [server-hardening.md](server-hardening.md) | Lynis, OpenSCAP, auditd | Linux servers |
+
+### Running systems
+
+| File | Tool | Finds or does |
+|---|---|---|
+| [zap.md](zap.md) | ZAP | Problems in the running application |
+| [nuclei.md](nuclei.md) | Nuclei | Known holes on many hosts |
+| [falco.md](falco.md) | Falco | Strange behaviour in containers |
+
+### Process
+
+| File | Tool | Finds or does |
+|---|---|---|
+| [threat-modeling.md](threat-modeling.md) | STRIDE, OWASP Top 10 | Design mistakes, before you build |
 | [vulnerabilities.md](vulnerabilities.md) | Process | Triage, deadlines, exceptions, critical CVE runbook |
+| [defectdojo.md](defectdojo.md) | DefectDojo | All findings in one place |
+| [incident-response.md](incident-response.md) | Process | What to do when it happens, with links to every runbook |
 
 ## Words to know
 
@@ -47,7 +88,8 @@ Gitleaks       Checkov, trivy config    Trivy image         on staging          
 hadolint       Semgrep                  SBOM (Syft)         ZAP full scan       registry rescan
                trivy fs (libraries)     push by digest      at night            runtime (Falco)
                unit tests               sign (Cosign)                           audit logs
-               SonarQube gate           attest SBOM
+               SonarQube gate           attest SBOM                             Prowler
+               zizmor, CodeQL                                                   kube-bench
 ```
 
 A working GitHub Actions version is in [cicd/github-actions.md](../cicd/github-actions.md#complete-secure-pipeline).
@@ -78,6 +120,8 @@ Start every new tool in report mode, fix or accept what it finds, then turn on b
 | Hundreds of findings, nobody acts | [vulnerabilities.md](vulnerabilities.md#runbook-too-many-findings) |
 | The SonarQube gate is stuck or red | [sonarqube.md](sonarqube.md#runbook-quality-gate-never-returns) |
 | A third-party action or scanner was hacked | [supply-chain.md](supply-chain.md#runbook-a-tool-in-the-pipeline-was-compromised) |
+| We were attacked | [incident-response.md](incident-response.md) |
+| A package we use was taken over | [dependencies.md](dependencies.md#runbook-a-package-was-taken-over) |
 | The cluster refuses my pod | [kyverno.md](kyverno.md#runbook-policy-blocks-a-deployment) |
 
 ## Start from nothing

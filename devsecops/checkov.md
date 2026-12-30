@@ -120,4 +120,4 @@ Both read the same files. `trivy config` is enough if you already use Trivy and 
 
 `tfsec` is now part of Trivy. Move old jobs to `trivy config`.
 
-Code scanning only sees code. Changes made by hand in the console need AWS Config, Security Hub, or a scheduled `terraform plan -detailed-exitcode`, which returns 2 when reality has drifted.
+Code scanning only sees code. Changes made by hand in the console need [Prowler](prowler.md), AWS Config, Security Hub, or a scheduled `terraform plan -detailed-exitcode`, which returns 2 when reality has drifted.

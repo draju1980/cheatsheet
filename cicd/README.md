@@ -12,7 +12,7 @@
 | [nexus.md](nexus.md) | Artifact repository: types, client setup, access, clean-up, backup |
 | [troubleshooting.md](troubleshooting.md) | Runbooks: failing, flaky and slow pipelines |
 
-Security checks are in [devsecops/](../devsecops/README.md). Build commands are in [build-tools/](../build-tools/README.md).
+Azure DevOps is in [azure/devops-pipelines.md](../azure/devops-pipelines.md). Security checks are in [devsecops/](../devsecops/README.md). Build commands are in [build-tools/](../build-tools/README.md).
 
 ## Words to know
 

@@ -56,6 +56,8 @@ The trust policy of that role decides who may use it:
 
 ## Vault from a pipeline
 
+Setup, policies and temporary database users: [vault.md](vault.md).
+
 ```bash
 export VAULT_ADDR=https://vault.example.com
 VAULT_TOKEN=$(vault write -field=token auth/jwt/login role=ci jwt="$CI_JWT")
@@ -75,6 +77,8 @@ DB_PASSWORD=$(vault kv get -field=password kv/shop/prod/db)
 Temporary database users are better than a stored password: each job gets its own, and it expires.
 
 ## Secrets in Kubernetes
+
+Encrypted secrets in Git: [sops.md](sops.md).
 
 | Way | Secret is in Git | Good for |
 |---|---|---|

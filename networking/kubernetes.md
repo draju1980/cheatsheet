@@ -2,6 +2,8 @@
 
 [Back to Networking](README.md)
 
+Details for each object: [Service](../kubernetes/resources/service.md), [Ingress and Gateway API](../kubernetes/resources/ingress.md), [NetworkPolicy](../kubernetes/resources/network-policy.md).
+
 ## The model
 
 - Every pod gets its own IP, and every pod can reach every other pod without NAT.

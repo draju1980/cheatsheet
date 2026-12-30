@@ -10,9 +10,21 @@ A build tool resolves dependencies, compiles, tests and packages. The result is 
 |---|---|
 | [maven.md](maven.md) | Java: lifecycle, scopes, dependency conflicts, `settings.xml`, wrapper |
 | [gradle.md](gradle.md) | Java and Kotlin: tasks, configurations, caches, locking |
-| [npm.md](npm.md) | Node.js: `npm ci`, lock files, scoped packages, install scripts |
-| [python.md](python.md) | Python: venv, pinned and hashed requirements, Poetry, uv, wheels |
+| [go.md](go.md) | Go: modules, static builds, private modules, `govulncheck` |
+| [rust.md](rust.md) | Rust: Cargo, toolchain, `cargo audit`, `cargo deny` |
 | [dotnet.md](dotnet.md) | .NET: restore, build, test, publish, NuGet |
+| [python.md](python.md) | Python: venv, pinned and hashed requirements, Poetry, uv, wheels |
+
+JavaScript and TypeScript:
+
+| File | Is | Covers |
+|---|---|---|
+| [npm.md](npm.md) | Package manager | `npm ci`, lock files, scoped packages, install scripts |
+| [yarn.md](yarn.md) | Package manager | Yarn 1 and 4, safe settings, workspaces |
+| [pnpm.md](pnpm.md) | Package manager | Strict and fast, blocked scripts, release age, workspaces |
+| [bun.md](bun.md) | Runtime, package manager, bundler | Install, build, single file programs |
+| [typescript.md](typescript.md) | Compiler | `tsc`, `tsconfig.json`, type checks in CI |
+| [vite.md](vite.md) | Bundler | Front ends, environment variables, what becomes public |
 
 ## Same job, different tool
 
@@ -26,6 +38,18 @@ A build tool resolves dependencies, compiles, tests and packages. The result is 
 | Dependency tree | `mvn dependency:tree` | `./gradlew dependencies` | `npm ls --all` | `pipdeptree` | `dotnet list package --include-transitive` |
 | Why is X here | `mvn dependency:tree -Dincludes=GROUP` | `./gradlew dependencyInsight --dependency X` | `npm explain X` | `pipdeptree -r -p X` | `dotnet nuget why PROJECT X` |
 | Output | `target/` | `build/libs/` | `dist/` or `build/` | `dist/` | `bin/Release/`, publish folder |
+
+| Job | Go | Rust | Yarn 4 | pnpm | Bun |
+|---|---|---|---|---|---|
+| Manifest | `go.mod` | `Cargo.toml` | `package.json` | `package.json` | `package.json` |
+| Lock file | `go.sum` | `Cargo.lock` | `yarn.lock` | `pnpm-lock.yaml` | `bun.lock` |
+| Install exactly | `go mod download` | `cargo build --locked` | `yarn install --immutable` | `pnpm install --frozen-lockfile` | `bun ci` |
+| Test | `go test ./...` | `cargo test --locked` | `yarn test` | `pnpm test` | `bun test` |
+| Package | `go build` | `cargo build --locked --release` | `yarn run build` | `pnpm run build` | `bun run build` |
+| Dependency tree | `go mod graph` | `cargo tree` | `yarn why NAME -R` | `pnpm list --depth 9` | `bun pm ls --all` |
+| Why is X here | `go mod why -m X` | `cargo tree -i X` | `yarn why X -R` | `pnpm why X` | `bun why X` |
+| Known holes | `govulncheck ./...` | `cargo audit` | `yarn npm audit -AR` | `pnpm audit` | `bun audit` |
+| Output | one binary | `target/release/` | `dist/` | `dist/` | `dist/` |
 
 ## Words to know
 

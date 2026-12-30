@@ -27,7 +27,7 @@
 | Manifest and lock file disagree | updates the lock file | **fails** |
 | `node_modules/` | updates it | deletes it first |
 
-Yarn and pnpm use `yarn install --immutable` (Yarn 1: `--frozen-lockfile`) and `pnpm install --frozen-lockfile`.
+Other package managers: [Yarn](yarn.md), [pnpm](pnpm.md), [Bun](bun.md).
 
 ## Same Node version everywhere
 
@@ -62,15 +62,19 @@ ignore-scripts=true
 
 A package can run its own code during install. Malware uses this to read tokens from CI.
 
+**npm 12 blocks these scripts** until you allow them, and also refuses packages from Git and web addresses. npm 11 and older run everything. Check with `npm --version`: Node.js can bring an older npm.
+
 | Do | How |
 |---|---|
-| Turn scripts off | `npm ci --ignore-scripts`, or `ignore-scripts=true` in `.npmrc` |
-| Run the few you need | `npm rebuild PACKAGE` after the install |
+| See what was blocked (npm 12) | `npm approve-scripts --allow-scripts-pending` |
+| Allow one package (npm 12) | `npm approve-scripts sharp`, then commit `package.json` |
+| Turn all scripts off (any version) | `npm ci --ignore-scripts`, or `ignore-scripts=true` in `.npmrc` |
+| Run the few you need (older npm) | `npm rebuild PACKAGE` after the install |
+| Wait before you take a new release | `min-release-age=7` in `.npmrc`, in days. Needs a recent npm |
 | Check signatures | `npm audit signatures` |
-| Wait before you take a new release | Set a minimum age in Dependabot or Renovate. Bad releases are usually found within days |
 | Give the install step no secrets | Set deploy tokens on the deploy step only |
 
-`ignore-scripts=true` also skips your own `pre` and `post` scripts, such as `prebuild`. `npm run build` itself still runs.
+`ignore-scripts=true` also skips your own `pre` and `post` scripts, such as `prebuild`. `npm run build` itself still runs. It also wins over the list of allowed packages, so with npm 12 use one or the other.
 
 ## Runbook: dependency conflict
 

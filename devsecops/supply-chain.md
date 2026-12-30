@@ -64,7 +64,7 @@ Security updates do not wait for the cooldown.
 | Secrets only on the step that uses them | `env:` on the step, not on the job |
 | Production needs a person | An environment with required reviewers |
 | Jobs cannot run for hours | `timeout-minutes` on each job |
-| Check the workflow files | `actionlint`, `zizmor .github/workflows` |
+| Check the workflow files | [actionlint and zizmor](workflow-scanners.md) |
 
 ## Script injection
 

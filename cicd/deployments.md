@@ -65,7 +65,7 @@ spec:
 | `preStop` sleep | Gives the load balancer time to stop sending traffic |
 | `progressDeadlineSeconds` | A bad rollout is reported as failed |
 
-Add a PodDisruptionBudget for node maintenance. More in [networking/kubernetes.md](../networking/kubernetes.md).
+Add a PodDisruptionBudget for node maintenance. More in [kubernetes/](../kubernetes/resources/deployment.md).
 
 ## Commands
 
@@ -86,6 +86,8 @@ Add a PodDisruptionBudget for node maintenance. More in [networking/kubernetes.m
 A pipeline that ends with `kubectl apply` is green even if every pod crashes. Always wait for `rollout status`.
 
 ## Push or GitOps
+
+Argo CD setup and access rules: [kubernetes/argocd.md](../kubernetes/argocd.md).
 
 | | Push: CI runs `kubectl` | GitOps: Argo CD pulls from Git |
 |---|---|---|

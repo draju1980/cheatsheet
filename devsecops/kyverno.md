@@ -205,8 +205,4 @@ kubectl -n kyverno rollout restart deployment kyverno-admission-controller
 
 Admission checks what starts. Falco watches what running containers do, such as a shell in a container, a write to `/etc`, or a call to an unknown address.
 
-```bash
-kubectl -n falco logs -l app.kubernetes.io/name=falco --tail=50 | grep -E 'Warning|Error|Critical'
-```
-
-Start with a few rules that should never fire in your apps. Send them to a channel somebody reads.
+Setup, rules and tests: [falco.md](falco.md).
